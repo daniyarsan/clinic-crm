@@ -1,0 +1,19 @@
+using Microsoft.EntityFrameworkCore;
+
+namespace NoShow.Clinic.Domain;
+
+public class ClinicDbContext(DbContextOptions options) : DbContext(options)
+{
+    internal DbSet<Clinic> Clinics { get; set; }
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.HasDefaultSchema("clinics");
+        
+        modelBuilder.ApplyConfigurationsFromAssembly(
+            typeof(ClinicDbContext).Assembly);
+
+        base.OnModelCreating(modelBuilder);
+    }
+
+}

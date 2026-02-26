@@ -1,0 +1,14 @@
+# .NET
+bin/
+bin/Debug
+obj/
+
+# Rider
+.idea/
+*.sln.DotSettings.user
+
+# Mac
+.DS_Store
+
+# Logs
+*.log
