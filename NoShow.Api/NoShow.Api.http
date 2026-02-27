@@ -5,7 +5,8 @@ Accept: application/json
 
 ###
 
-GET {{HOST}}/clinics/11111111-1111-1111-1111-111111111111
+@BookID=11111111-1111-1111-1111-111111111111
+GET {{HOST}}/clinics/{{BookID}}
 Accept: application/json
 
 ###

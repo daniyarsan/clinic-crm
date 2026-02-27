@@ -1,7 +1,6 @@
-using NoShow.Clinic;
-using NoShow.Clinic.Domain;
+namespace NoShow.Clinic;
 
 public class ListClinicResponse
 {
-    public List<ClinicDto> Clinics { get; set; }
+    public required List<ClinicDto> Clinics { get; set; }
 }

@@ -5,7 +5,7 @@ using NoShow.Clinic.Domain;
 
 namespace NoShow.Clinic;
 
-public static class ClinicServiceExtensions
+public static class ClinicModuleExtensions
 {
     public static IServiceCollection AddClinicServices(
         this IServiceCollection services,

@@ -2,7 +2,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace NoShow.Clinic.Domain;
 
-public class ClinicDbContext(DbContextOptions options) : DbContext(options)
+public class ClinicDbContext(DbContextOptions<ClinicDbContext> options) : DbContext(options)
 {
     internal DbSet<Clinic> Clinics { get; set; }
 
