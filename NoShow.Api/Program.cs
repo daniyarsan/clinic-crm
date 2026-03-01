@@ -1,4 +1,5 @@
 using FastEndpoints;
+using FastEndpoints.Security;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -6,20 +7,31 @@ using NoShow.Clinic;
 using NoShow.Identity;
 using Serilog;
 
-Log.Logger = new LoggerConfiguration()
+var logger = Log.Logger = new LoggerConfiguration()
     .Enrich.FromLogContext()
     .WriteTo.Console()
-    // .WriteTo.File("logs/log.txt", rollingInterval: RollingInterval.Day)
     .CreateLogger();
+
+logger.Information("Application starting...");
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Host.UseSerilog();
 
-
-builder.Services.AddFastEndpoints();
-builder.Services.AddClinicServices(builder.Configuration);
-builder.Services.AddIdentityModule(builder.Configuration);
 builder.Services.AddOpenApi();
+
+var jwtKey = builder.Configuration["Jwt:Key"]
+             ?? throw new Exception("JWT key missing");
+
+builder.Services
+    .AddFastEndpoints()
+    .AddAuthenticationJwtBearer(o =>
+    {
+        o.SigningKey = jwtKey;
+    })
+    .AddAuthorization();
+
+builder.Services.AddClinicServices(builder.Configuration, logger);
+builder.Services.AddIdentityModule(builder.Configuration, logger);
 
 var app = builder.Build();
 
@@ -31,8 +43,6 @@ if (app.Environment.IsDevelopment())
 
 app.UseAuthentication();
 app.UseAuthorization();
-
-app.UseHttpsRedirection();
 app.UseFastEndpoints();
 
 app.Run();

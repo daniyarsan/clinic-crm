@@ -1,10 +1,11 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using NoShow.Clinic.Domain;
 
-public class ClinicConfiguration : IEntityTypeConfiguration<Clinic>
+namespace NoShow.Clinic.Infrastructure;
+
+public class ClinicConfiguration : IEntityTypeConfiguration<Domain.Clinic>
 {
-    public void Configure(EntityTypeBuilder<Clinic> builder)
+    public void Configure(EntityTypeBuilder<Domain.Clinic> builder)
     {
         builder.ToTable("Clinics");
 
@@ -21,24 +22,22 @@ public class ClinicConfiguration : IEntityTypeConfiguration<Clinic>
         builder.HasData(GetSampleClinicData());
     }
 
-    private static IEnumerable<Clinic> GetSampleClinicData()
+    private static IEnumerable<Domain.Clinic> GetSampleClinicData()
     {
-        return new List<Clinic>
+        return new List<Domain.Clinic>
         {
-            new Clinic(
+            new(
                 new Guid("11111111-1111-1111-1111-111111111111"),
                 "Clinic 1",
                 "UTC"
             ),
-            new Clinic(
+            new(
                 new Guid("22222222-2222-2222-2222-222222222222"),
-                "Clinic 2",
-                "UTC"
+                "Clinic 2", "UTC"
             ),
-            new Clinic(
+            new(
                 new Guid("33333333-3333-3333-3333-333333333333"),
-                "Clinic 3",
-                "UTC"
+                "Clinic 3", "UTC"
             )
         };
     }

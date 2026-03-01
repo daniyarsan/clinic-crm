@@ -10,8 +10,12 @@ public class AppIdentityDbContext(DbContextOptions<AppIdentityDbContext> options
 {
     protected override void OnModelCreating(ModelBuilder builder)
     {
-        base.OnModelCreating(builder);
+        
+        builder.ApplyConfigurationsFromAssembly(
+            typeof(AppIdentityDbContext).Assembly);
 
+        base.OnModelCreating(builder);
+        
         builder.HasDefaultSchema("identity");
     }
 }

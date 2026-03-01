@@ -10,3 +10,24 @@ GET {{HOST}}/clinics/{{BookID}}
 Accept: application/json
 
 ###
+
+POST {{HOST}}/users
+Accept: application/json
+Content-Type: application/json
+
+{
+  "email" : "daniyar.san@gmail.com",
+  "password" : "Dansan123!"
+}
+
+###
+
+POST {{HOST}}/users/login
+Accept: application/json
+Content-Type: application/json
+
+{
+  "email" : "daniyar.san@gmail.com",
+  "password" : "Dansan123!"
+}
+

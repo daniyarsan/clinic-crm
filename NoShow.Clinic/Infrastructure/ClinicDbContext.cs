@@ -1,10 +1,10 @@
 using Microsoft.EntityFrameworkCore;
 
-namespace NoShow.Clinic.Domain;
+namespace NoShow.Clinic.Infrastructure;
 
 public class ClinicDbContext(DbContextOptions<ClinicDbContext> options) : DbContext(options)
 {
-    internal DbSet<Clinic> Clinics { get; set; }
+    internal DbSet<Domain.Clinic> Clinics { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
