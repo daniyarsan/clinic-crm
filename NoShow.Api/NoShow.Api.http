@@ -5,6 +5,17 @@ Accept: application/json
 
 ###
 
+POST {{HOST}}/clinics
+Accept: application/json
+Content-Type: application/json
+
+{
+  "Name": "Dental1",
+  "Timezone": "UTC"
+}
+
+###
+
 @BookID=11111111-1111-1111-1111-111111111111
 GET {{HOST}}/clinics/{{BookID}}
 Accept: application/json
@@ -16,8 +27,8 @@ Accept: application/json
 Content-Type: application/json
 
 {
-  "email" : "daniyar.san@gmail.com",
-  "password" : "Dansan123!"
+  "email": "daniyar.san@gmail.com",
+  "password": "Dansan123!"
 }
 
 ###
@@ -27,7 +38,7 @@ Accept: application/json
 Content-Type: application/json
 
 {
-  "email" : "daniyar.san@gmail.com",
-  "password" : "Dansan123!"
+  "email": "daniyar.san@gmail.com",
+  "password": "Dansan123!"
 }
 

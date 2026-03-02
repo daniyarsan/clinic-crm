@@ -1,9 +1,8 @@
-using NoShow.Clinic.Application.CreateClinic;
-
-namespace NoShow.Clinic.Application.Commands.CreateClinic;
 using FluentValidation;
 
-public class CreateClinicValidator 
+namespace NoShow.Clinic.Application.Commands.CreateClinic;
+
+public class CreateClinicValidator
     : AbstractValidator<CreateClinicCommand>
 {
     public CreateClinicValidator()
@@ -11,8 +10,5 @@ public class CreateClinicValidator
         RuleFor(x => x.Name)
             .NotEmpty()
             .MaximumLength(200);
-
-        RuleFor(x => x.Address)
-            .NotEmpty();
     }
 }

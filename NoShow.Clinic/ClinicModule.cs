@@ -1,7 +1,7 @@
+using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using NoShow.Clinic.Domain;
 using NoShow.Clinic.Infrastructure;
 using Serilog;
 
@@ -15,16 +15,23 @@ public static class ClinicModule
         ILogger logger
     )
     {
-        string? connectionString = config.GetConnectionString("DefaultConnection");
+        var assembly = typeof(ClinicModule).Assembly;
+
+        var connectionString = config.GetConnectionString("DefaultConnection");
+
+        // DbContext
         services.AddDbContext<ClinicDbContext>(options =>
             options.UseNpgsql(connectionString));
-        
+
+        // MediatR (handlers inside this module)
         services.AddMediatR(cfg =>
-            cfg.RegisterServicesFromAssembly(
-                typeof(ClinicModule).Assembly));
-        
+            cfg.RegisterServicesFromAssembly(assembly));
+
+        // FluentValidation (validators inside this module)
+        services.AddValidatorsFromAssembly(assembly);
+
         logger.Information("{Module} module service is registered.", "Clinic");
-        
+
         return services;
     }
 }

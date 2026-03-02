@@ -1,9 +1,8 @@
 using FastEndpoints;
 using FastEndpoints.Security;
-using Microsoft.AspNetCore.Builder;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Hosting;
+using MediatR;
 using NoShow.Clinic;
+using NoShow.Clinic.Application.Behaviors;
 using NoShow.Identity;
 using Serilog;
 
@@ -24,22 +23,22 @@ var jwtKey = builder.Configuration["Jwt:Key"]
 
 builder.Services
     .AddFastEndpoints()
-    .AddAuthenticationJwtBearer(o =>
-    {
-        o.SigningKey = jwtKey;
-    })
+    .AddAuthenticationJwtBearer(o => { o.SigningKey = jwtKey; })
     .AddAuthorization();
 
-builder.Services.AddClinicServices(builder.Configuration, logger);
-builder.Services.AddIdentityModule(builder.Configuration, logger);
+builder.Services
+    .AddClinicServices(builder.Configuration, logger)
+    .AddIdentityModule(builder.Configuration, logger);
+// .AddPatientServices(builder.Configuration, logger)
+// .AddAppointmentServices(builder.Configuration, logger);
+
+builder.Services.AddTransient(typeof(IPipelineBehavior<,>),
+    typeof(ValidationBehavior<,>));
 
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-    app.MapOpenApi();
-}
+if (app.Environment.IsDevelopment()) app.MapOpenApi();
 
 app.UseAuthentication();
 app.UseAuthorization();

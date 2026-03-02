@@ -9,11 +9,10 @@ public class ClinicDbContext(DbContextOptions<ClinicDbContext> options) : DbCont
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.HasDefaultSchema("clinics");
-        
+
         modelBuilder.ApplyConfigurationsFromAssembly(
             typeof(ClinicDbContext).Assembly);
 
         base.OnModelCreating(modelBuilder);
     }
-
 }

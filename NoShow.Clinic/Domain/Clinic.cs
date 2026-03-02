@@ -1,38 +1,26 @@
+using NoShow.SharedKernel;
+
 namespace NoShow.Clinic.Domain;
 
-internal interface IClinicRepository : IReadOnlyClinicRepository
+public class Clinic : BaseEntity
 {
-    Task AddAsync(Clinic clinic);
-    Task DeleteAsync(Clinic clinic);
-    Task SaveChangesAsync();
-}
-
-internal interface IReadOnlyClinicRepository
-{
-    Task<Clinic?> GetByIdAsync(Guid id);
-    Task<List<Clinic>> ListAsync();
-}
-
-
-public class Clinic
-{
-    public Guid Id { get; private set; }
-    public string Name { get; private set; }
-    public string Timezone { get; private set; }
-
-    private readonly List<Patient> _patients = new();
-    public IReadOnlyCollection<Patient> Patients => _patients;
-
-    public Clinic(Guid id, string name, string timezone)
+    private Clinic()
     {
-        Id = id;
+    } // EF
+
+    public Clinic(string name, string timezone)
+    {
         Name = name;
         Timezone = timezone;
+        SettingsJson = "{}";
     }
 
-    public void AddPatient(string fullName)
+    public string Name { get; private set; }
+    public string Timezone { get; private set; }
+    public string SettingsJson { get; private set; }
+
+    public void UpdateSettings(string settingsJson)
     {
-        var patient = new Patient(Id, fullName);
-        _patients.Add(patient);
+        SettingsJson = settingsJson;
     }
 }

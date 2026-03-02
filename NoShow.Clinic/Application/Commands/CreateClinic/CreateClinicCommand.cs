@@ -1,8 +1,8 @@
 using MediatR;
 
-namespace NoShow.Clinic.Application.CreateClinic;
+namespace NoShow.Clinic.Application.Commands.CreateClinic;
 
 public record CreateClinicCommand(
     string Name,
-    string Address
+    string Timezone
 ) : IRequest<Guid>;
