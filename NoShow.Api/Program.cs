@@ -1,8 +1,9 @@
 using FastEndpoints;
 using FastEndpoints.Security;
 using MediatR;
-using NoShow.Clinic;
-using NoShow.Clinic.Application.Behaviors;
+using NoShow.Appointments;
+using NoShow.Clinics;
+using NoShow.Clinics.Application.Behaviors;
 using NoShow.Identity;
 using Serilog;
 
@@ -27,8 +28,10 @@ builder.Services
     .AddAuthorization();
 
 builder.Services
-    .AddClinicServices(builder.Configuration, logger)
-    .AddIdentityModule(builder.Configuration, logger);
+    .AddIdentityModule(builder.Configuration, logger)
+    .AddClinicsServices(builder.Configuration, logger)
+    .AddAppointmentsService(builder.Configuration, logger);
+
 // .AddPatientServices(builder.Configuration, logger)
 // .AddAppointmentServices(builder.Configuration, logger);
 

@@ -1,6 +1,7 @@
 # .NET
 bin/
-bin/Debug
+bin/Debug/
+bin\\Debug
 obj/
 
 # Rider
